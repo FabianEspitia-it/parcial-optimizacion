@@ -1,0 +1,9 @@
+pulp>=3.0,<4.0
+highspy
+numpy
+scipy
+pandas
+matplotlib
+jupyter
+nbconvert
+jinja2

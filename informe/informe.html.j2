@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parcial 2 aplicado — Black Friday</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  @page { size: letter; margin: 2.0cm 2.1cm 2.0cm 2.1cm;
+          @bottom-center { content: counter(page); font: 8pt Georgia, serif; color: #555; } }
+  html { font-family: Georgia, "Times New Roman", serif; font-size: 9.6pt; line-height: 1.5; color: #1a1a1a; }
+  body { margin: 0; }
+  h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin: 16pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .sub { font-size: 8.6pt; color: #333; margin-bottom: 2pt; }
+  .box { margin: 4pt 0 8pt; break-inside: avoid; }
+  .box .lab { font: 600 7.2pt "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; letter-spacing: .06em; text-transform: uppercase; }
+  .box ul { margin: 2pt 0 0 0; padding-left: 14pt; }
+  .box li { margin: 1pt 0; }
+  table { border-collapse: collapse; width: 100%; font: 7.6pt/1.35 "Helvetica Neue", Arial, sans-serif; margin: 2pt 0 8pt; }
+  tr { break-inside: avoid; }
+  th { text-align: left; color: #1a1a1a; font-weight: 600; border-top: 1.2px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 3pt 4pt; }
+  td { padding: 2.6pt 4pt; border-bottom: .5px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: transparent; }
+  td.r, th.r { text-align: right; }
+  caption { caption-side: top; text-align: left; font: 7.6pt Georgia, serif; padding-bottom: 3pt; }
+  caption b { font-weight: 700; }
+  figure { margin: 6pt 0 8pt; break-inside: avoid; }
+  figure img { width: 100%; }
+  figcaption { font-size: 7.6pt; line-height: 1.4; }
+  .eq { margin: 4pt 0 8pt; }
+  .eq .katex { font-size: 1.07em; }
+  code { font: 8pt Menlo, monospace; }
+  ol, ul { margin: 2pt 0 6pt; padding-left: 16pt; }
+  li { margin: 2pt 0; text-align: justify; }
+  .reco { break-inside: avoid; }
+  .anexo { break-before: page; }
+  .small table { font-size: 6.6pt; }
+  .small td, .small th { padding: 1.6pt 3pt; }
+  .small td.r { white-space: nowrap; }
+  .src p { font-size: 7.4pt; margin: 0 0 2pt; text-align: left; word-break: break-all; }
+  .src2 p { font-size: 8pt; text-align: left; }
+  .blank { display: inline-block; border-bottom: .8px solid #333; width: 105pt; }
+</style>
+</head>
+<body>
+
+<h1>Black Friday con una sola decisión: qué promocionar y a qué precio</h1>
+<div class="sub">Parcial 2 aplicado · Optimización · Universidad Nacional de Colombia, sede Bogotá · 2026 · Escenario 2 (Black Friday)</div>
+<div class="sub">Integrantes: Sergio Nicolás Rey Mora · Fabián Espitia Sotelo · Cristian Andrés Gómez Andrade &nbsp;&nbsp; Grupo: 2</div>
+
+<h2>Resumen</h2>
+<p>Una cadena con tiendas en Bogotá y canal en línea decide <b>qué productos promocionar y a qué precio</b> en Black Friday. El modelo usa <b>40 productos reales</b> con su precio "antes" y su precio de Black Days publicado en Alkosto y Falabella, y márgenes, elasticidades, multiplicadores de demanda y tarifas logísticas de fuentes públicas. Hallazgo central: con márgenes brutos de mercado, <b>{{ 40 - n_pos }} de las 40 promociones reales pierden plata</b> frente a no promocionar; la mayoría de los descuentos de 35–58 % en tecnología (portátiles, tablets, audífonos Sony) no se pagan con volumen. Con el precio de Black Days la mejor campaña promociona <b>{{ A['1'].sel|length }} productos</b> y deja <b>{{ A['1'].z|n }} M COP</b> de ganancia incremental (Bloque A). Con precio variable (Bloque B) los descuentos óptimos son de <b>{{ desc1_min|n }}–{{ desc1_max|n }} %</b>, y la ganancia de esos productos sube de {{ R.B_fijo.z|n(0) }} a <b>{{ B['1'].z|n(0) }} M COP</b> (+{{ (100*(B['1'].z/R.B_fijo.z-1))|n(0) }} %). Con la demanda real de Black Friday (×2, BBVA Research), si se mantiene el precio de Black Days la logística se satura y el Bloque A recorta la campaña a {{ A['2'].sel|length }} productos. Al optimizar el precio la carga baja y <b>los {{ D['2'].plan_n }} productos caben en la logística propia</b> (λ = {{ B['2'].lam|n }} mil COP por caja): mantenerlos deja {{ D['2'].ventaja_vs_A_sel|n(0) }} M más que el recorte (sección 3b). Solo con ×3 conviene sacar un producto y contratar ~{{ ((D['3'].plan_3PL/100)|round * 100)|n(0) }} cajas de operador externo. Todo sale del notebook <code>Parcial2_BlackFriday.ipynb</code>. Unidades: precios en COP o miles de COP, ganancias en millones (M), logística en UDE (caja estándar de 40×30×30 cm).</p>
+
+<h2>1. Escenario, datos y supuestos</h2>
+<p>La decisión tiene dos capas: <b>qué entra en la promoción</b> (Bloque A, con el precio de Black Days observado) y <b>a qué precio se vende</b> lo que entró (Bloque B). La sección 3b cierra el ciclo: re-evalúa la selección de A con el precio de B. El Bloque C revisa la decisión con una metaheurística y con dos objetivos. El estrés multiplica la demanda por $k\in\{1,2,3\}$.</p>
+<p><b>Datos reales de precios.</b> Para cada producto genérico se eligió un modelo concreto (Samsung Galaxy A57, Sony WH-1000XM5, Levi's 501, Samsonite Aerolux, LEGO City 60257, etc.). El precio "antes" ($p_0$) y el precio de Black Days ($p^P$) se leyeron el 2 de diciembre de 2026 en las páginas de producto de <b>Alkosto</b> (20 productos de tecnología y línea blanca) y en los listados de <b>Falabella</b> (20 de hogar, moda, juguetes, deportes y belleza), con la campaña Black Days publicada. Black Friday fue el 27 de noviembre: esos precios se usan como aproximación del precio del evento. El descuento fijo del Bloque A es el real, $d=1-p^P/p_0$, entre {{ (100*(prod|map(attribute='d')|min))|n(0) }} % (estufa Haceb) y {{ (100*(prod|map(attribute='d')|max))|n(0) }} % (Sony XM5). Galaxy Watch 8 y Levi's 501 no tenían descuento publicado; se les asigna un descuento conservador, cercano al más bajo observado en su categoría (celulares 19 %, moda 30 %): 20 % y 30 %. Modelos, precios y URL en los Anexos A y C.</p>
+<p><b>Demanda.</b> Lineal, calibrada en $(p_0,q_0)$ con elasticidad puntual $\varepsilon$; la exposición multiplica la demanda promocionada por $u$:</p>
+<div class="eq">$$q_i(p)=a_i-b_i\,p,\qquad b_i=\varepsilon_i\frac{q_{0i}}{p_{0i}},\qquad a_i=q_{0i}(1+\varepsilon_i),\qquad D_i^P(p)=k\,u_i\,q_i(p),\qquad D_i^N=k\,q_{0i}.$$</div>
+
+<table>
+<caption><b>Tabla 1.</b> Parámetros del modelo y su fuente o justificación.</caption>
+<tr><th style="width:17%">Parámetro</th><th style="width:21%">Valor</th><th>Fuente o justificación</th></tr>
+<tr><td>$p_0,\ p^P,\ d$</td><td>{{ (1000*precio_min)|n(0) }} COP a {{ (precio_max/1000)|n }} M COP; $d$ de 6 % a 58 %</td><td>Páginas de Alkosto y listados de Falabella, 2-dic-2026 (campaña Black Days). Anexo C.</td></tr>
+<tr><td>Margen bruto $m$; costo $c=p^P(1-m)$</td><td>tecnología 22,6 %; línea blanca, hogar, juguetes, deportes y belleza 25,6 %; moda 58,3 %</td><td>Best Buy, 10-K FY2025 (22,6 %); Grupo Éxito, informe 4T25 (25,6 % consolidado); Inditex FY2025 (58,3 %). Se aplica al precio de Black Days: la cadena conserva su margen típico en promoción y el precio "antes" actúa como ancla. El margen de Inditex es optimista para un revendedor de marcas de terceros (ver Límites).</td></tr>
+<tr><td>Elasticidad $\varepsilon$</td><td>2,62 base; 3,0 línea blanca y pequeños electro; 4,0 tecnología</td><td>Media de 1.851 elasticidades: −2,62 (Bijmolt, Van Heerde y Pieters, 2005). La demanda en línea de productos idénticos entre tiendas es más elástica (Chevalier y Goolsbee, 2003; Ellison y Ellison, 2009: −6 a −8 en comparadores); para tecnología se usa −4 como valor intermedio. Supuesto: línea blanca y pequeños electro son durables de compra planeada, menos comparables en línea que la tecnología; se toma −3,0, entre 2,62 y 4.</td></tr>
+<tr><td>Estrés $k$</td><td>1 = fin de semana normal; 2 = Black Friday; 3 = pico</td><td>BBVA Research (2025): el fin de semana de Black Friday el gasto en bienes fue ×2,0 y en vestuario ×2,9 frente a un fin de semana normal. El CCCE proyecta +85 % de ventas en línea el viernes frente a un día promedio (2026).</td></tr>
+<tr><td>Exposición $u$</td><td>{{ (prod|map(attribute='u')|min)|n(2) }} a {{ (prod|map(attribute='u')|max)|n(2) }}</td><td>Supuesto. Fenalco Bogotá reporta +20–30 % de afluencia en Black Friday, cota inferior del efecto de exhibir y pautar un producto. Base por categoría: 1,3 línea blanca (compra planeada), 1,4–1,5 tecnología, hogar, moda y deportes, 1,6–1,7 productos de regalo o impulso (audio, pequeños electro, juguetes, belleza), más una variación uniforme de ±0,10 por producto (semilla 2026) para que productos de la misma categoría no sean idénticos.</td></tr>
+<tr><td>Pauta $w_i$; presupuesto $W$</td><td>{{ (prod|map(attribute='w')|min)|n }} a {{ (prod|map(attribute='w')|max)|n }} M COP; $W$ = 100 M</td><td>CPM de Meta en Colombia USD 1,88–4,45 (SuperAds, 2026); con TRM ≈ 4.000, 12 M COP ≈ 670.000 impresiones a CPM pico. Base por categoría (12 M televisores a 4 M belleza, mayor donde el ticket y la competencia en pauta son mayores) por un factor uniforme 0,7–1,3 por producto (semilla 2026). $W$ equivale a ~0,2 % de la inversión digital semanal del país (IAB Colombia: 3,04 billones en 2025).</td></tr>
+<tr><td>Ventas base $q_0$</td><td>45 a 1.200 unidades por fin de semana</td><td>Supuesto por rango de precio y rotación típica (no hay datos públicos por SKU). Los 40 productos venden ~12.000 M COP en un fin de semana normal a precio "antes", ~4 % de las ventas semanales de un retailer tipo Alkosto (Colombiana de Comercio facturó 14,6 billones en 2025, Supersociedades vía Portafolio).</td></tr>
+<tr><td>Vitrina $v_i$, $S$; volumen $h_i$; capacidad $L$</td><td>1–3 cupos, $S$ = 30; 0,2–20 UDE; $L$ = 18.000 UDE</td><td>$h_i$: volumen de despacho estimado según tamaño, en cajas estándar. $v_i$ = 1 cupo si $h_i&lt;2$, 2 si $2\le h_i&lt;8$, 3 si $h_i\ge 8$. $S$ = 30 son los cupos que suman los 20 productos con ganancia positiva, así que la vitrina no limita por construcción. $L$ es la capacidad de despacho <b>reservada para la campaña</b> (las ventas sin promoción usan la operación regular); se eligió holgada con ×1 y justa con ×2, y la Figura 1 muestra la sensibilidad a $L$.</td></tr>
+<tr><td>3PL de emergencia $e$ (solo B)</td><td>26,7 mil COP por UDE</td><td>Tarifa urbana de Servientrega 2024 (7.500 COP el primer kg + 3.200 por kg adicional) para una caja estándar de ~7 kg volumétricos. Es tarifa por envío, sin ajuste por inflación.</td></tr>
+</table>
+<p><b>Fuera de alcance:</b> aportes de los fabricantes a los descuentos, efecto halo, canibalización, devoluciones e inventario por tienda. Los precios "antes" pueden estar inflados como precio de referencia; el modelo lo absorbe con el supuesto de margen sobre el precio de promoción.</p>
+
+<h2>2. Bloque A (Mochila): qué productos entran en la promoción</h2>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li><b>{{ A['1'].z|n }} M COP</b> de ganancia incremental con <b>{{ A['1'].sel|length }} de los 40 productos</b>.</li>
+<li>El recurso que limita es la <b>pauta</b> ({{ A['1'].used.presupuesto|n }} de 100 M); sobran {{ (R.params.S - A['1'].used.vitrina)|n(0) }} cupos de vitrina y {{ (R.params.L - A['1'].used.logistica)|n(0) }} UDE de logística.</li>
+<li>Solo {{ n_pos }} de las 40 promociones reales tienen ganancia incremental positiva.</li></ul></div>
+<p><b>Formulación.</b> $x_i=1$ si el producto $i$ entra en la promoción. $g_i(k)$ compara venderlo al precio de Black Days con exposición contra venderlo a precio "antes":</p>
+<div class="eq">$$\max_{x\in\{0,1\}^{40}}\ \sum_i g_i(k)\,x_i,\qquad g_i(k)=(p_i^P-c_i)\,D_i^P(p_i^P)-(p_{0i}-c_i)\,D_i^N$$
+$$\text{s.a.}\quad \sum_i w_ix_i\le W\ \text{(pauta)},\qquad \sum_i v_ix_i\le S\ \text{(vitrina)},\qquad \sum_i h_i\,D_i^P(p_i^P)\,x_i\le L\ \text{(logística)}.$$</div>
+<p>Es una mochila multidimensional; PuLP + {{ R.entorno.solver }} la resuelve en ~{{ A['1'].t_ms|n }} ms (mediana de 7 resoluciones, sin el arranque del solver). El objetivo no descuenta la pauta: $W$ es un presupuesto ya asignado a la campaña, y el modelo decide en qué productos usarlo. Selección (×1): {% for x in sel_sorted %}{{ corto(x) }} ({{ g1[x]|n }}){% if not loop.last %}{% if loop.revindex == 2 %} y {% else %}, {% endif %}{% endif %}{% endfor %}.</p>
+<p><b>Las promociones que pierden plata.</b> Con el margen de mercado, el descuento real destruye valor en {{ 40 - n_pos }} productos: Sony XM5 al 58 % ({{ g1['Audifonos diadema ANC']|n(0) }} M), batería IMUSA al 56 % ({{ g1['Bateria de ollas']|n(0) }} M), portátil Lenovo al 50 % ({{ g1['Portatil 15in i5']|n(0) }} M), JBL Flip 7 al 55 % ({{ g1['Parlante bluetooth']|n(0) }} M), Barbie al 55 % ({{ g1['Muneca / figura']|n(0) }} M), freidora IMUSA al 50 % ({{ g1['Freidora de aire']|n(0) }} M), y también el TV Samsung 50" y el Galaxy S25 ({{ g1['TV 50in 4K']|n(0) }} y {{ g1['Celular gama alta']|n(0) }} M). Para que esos descuentos tengan sentido, el fabricante debe financiar parte del descuento o el producto debe atraer clientes que compren otras cosas; ninguno de los dos efectos está en el modelo.</p>
+<p><b>Precios sombra (relajación LP).</b> $z_{LP}$ = {{ R.A_lp.z|n }} M, cota superior con brecha de integralidad de {{ (R.A_lp.z - A['1'].z)|n }} M ({{ (100*(R.A_lp.z/A['1'].z-1))|n }} %). Los precios sombra son de la relajación LP; en el modelo entero el valor de un recurso es escalonado, y por eso se contrastan con re-soluciones enteras.</p>
+<table>
+<caption><b>Tabla 2.</b> Precios sombra de la relajación LP del Bloque A (demanda ×1) y efecto en el modelo entero.</caption>
+<tr><th>Recurso</th><th class="r">Uso / capacidad</th><th class="r">Precio sombra (LP)</th><th>Lectura</th></tr>
+<tr><td>Pauta</td><td class="r">{{ A['1'].used.presupuesto|n }} / 100 M</td><td class="r">{{ A['1'].pi_pauta|n(2) }} M por M</td><td>En el LP cada millón extra de pauta rinde 2 M de margen bruto (~1 M neto del millón invertido). En el modelo entero el efecto es escalonado: +1 M → +{{ R.A_fix.dW_mip['1']|n }} M; +5 M → +{{ R.A_fix.dW_mip['5']|n }} M; +10 M → +{{ R.A_fix.dW_mip['10']|n }} M (entra el TV Challenger 32").</td></tr>
+<tr><td>Vitrina</td><td class="r">{{ A['1'].used.vitrina|n(0) }} / {{ R.params.S }} cupos</td><td class="r">0</td><td>Sobran {{ (R.params.S - A['1'].used.vitrina)|n(0) }} cupos; con +1 o +3 cupos la ganancia no cambia. Con estos datos la vitrina no puede limitar (Tabla 1).</td></tr>
+<tr><td>Logística</td><td class="r">{{ A['1'].used.logistica|n(0) }} / {{ R.params.L|n(0) }} UDE</td><td class="r">0</td><td>Holgada en un fin de semana normal; en la sección 5 se vuelve el recurso que manda.</td></tr>
+</table>
+<p><b>Efecto de fijar variables.</b> <i>Forzar la freidora de aire</i> ($x=1$), un producto típico de las vitrinas de Black Friday, baja la ganancia a {{ R.A_fix.freidora|n }} M: cuesta <b>{{ (A['1'].z - R.A_fix.freidora)|n }} M</b>, porque al 50 % de descuento su ganancia incremental es {{ g1['Freidora de aire']|n }} M y además desplaza a la cafetera. <i>Sacar el Galaxy A57</i> ($x=0$) hace caer la ganancia a {{ R.A_fix.a57|n }} M ({{ (R.A_fix.a57 - A['1'].z)|n }} M): es el producto que más rinde, y su pauta liberada se usa en el {{ R.A_fix.entra_sin_a57|lista }}.</p>
+
+<h2>3. Bloque B (Precio óptimo con KKT): demanda lineal y capacidad logística</h2>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li>Descuentos óptimos de <b>{{ desc1_min|n }} % a {{ desc1_max|n }} %</b> ({{ B['1'].desc|n }} % ponderado), frente a {{ bd_min|n(0) }}–{{ bd_max|n(0) }} % en Black Days.</li>
+<li>La ganancia de los 14 productos sube de {{ R.B_fijo.z|n(0) }} M a <b>{{ B['1'].z|n(0) }} M (+{{ (100*(B['1'].z/R.B_fijo.z-1))|n(0) }} %)</b>, con {{ B['1'].units|n(0) }} unidades en vez de {{ R.B_fijo.units|n(0) }}.</li>
+<li>Multiplicador logístico: <b>λ = 0</b> con ×1 y <b>λ = {{ B['2'].lam|n }} mil COP por UDE</b> con ×2 (Black Friday real).</li></ul></div>
+<p><b>Formulación.</b> Para los 14 productos elegidos en A con ×1, $p_i$ es variable y, si la capacidad propia no alcanza, se contratan $y$ UDE a un 3PL al costo $e$:</p>
+<div class="eq">$$\max_{p,\,y}\ f(p,y)=\sum_{i\in P}(p_i-c_i)\,k\,u_i(a_i-b_ip_i)-e\,y$$
+$$\text{s.a.}\quad \underbrace{\sum_{i\in P}h_i\,k\,u_i(a_i-b_ip_i)}_{\text{carga}}-L-y\le 0\ \ (\lambda),\qquad c_i\le p_i\le p_{0i}\ \ (\underline{\mu}_i,\ \mu_i),\qquad y\ge 0\ \ (\eta).$$</div>
+<p>El objetivo es cóncavo (parábola en cada $p_i$, coeficiente $-k u_i b_i&lt;0$) y las restricciones son lineales: el problema es convexo y <b>KKT es necesario y suficiente</b>. Con $A_i=ku_ia_i$, $B_i=ku_ib_i$ y el lagrangiano </p>
+<div class="eq">$$\mathcal L=f-\lambda(\text{carga}-L-y)-\sum_i\mu_i(p_i-p_{0i})+\sum_i\underline{\mu}_i(p_i-c_i)+\eta\,y:$$</div>
+<div class="eq">$$\frac{\partial\mathcal L}{\partial p_i}=A_i-2B_ip_i+B_ic_i+\lambda h_iB_i-\mu_i+\underline{\mu}_i=0,\qquad \frac{\partial\mathcal L}{\partial y}=-e+\lambda+\eta=0,$$
+$$\lambda\le e,\ \ y\,(e-\lambda)=0,\qquad \lambda\ge0,\ \ \lambda\,(\text{carga}-L-y)=0,\qquad \mu_i,\ \underline{\mu}_i\ge0,\ \ \mu_i(p_i-p_{0i})=0,\ \ \underline{\mu}_i(p_i-c_i)=0,$$
+$$\Rightarrow\quad p_i^*(\lambda)=\min\Big\{p_{0i},\ \max\Big\{c_i,\ \tfrac12\Big(\tfrac{a_i}{b_i}+c_i+\lambda h_i\Big)\Big\}\Big\}.$$</div>
+<p><b>$\lambda h_i$ se suma al costo unitario</b>: λ es un costo logístico sombra por UDE, y un producto voluminoso (ventilador, 2,5 UDE) sube de precio más que uno pequeño (audífonos, 0,2 UDE). Como la carga baja cuando λ sube, hay tres regímenes: (1) si con λ = 0 la carga cabe en $L$, λ = $y$ = 0; (2) si no, se busca $0&lt;\lambda&lt;e$ con carga = $L$ (raíz por Brent) y se suben precios para racionar; (3) si ni con λ = $e$ cabe, λ = $e$ y se contrata $y$ = carga − $L$. Con los datos reales aparecen los tres: ×1, ×2 y ×3. La cota $p_i\ge c_i$ nunca se activa ($\underline{\mu}_i=0$).</p>
+<p><b>Verificación numérica.</b> <code>scipy.optimize.minimize</code> (SLSQP, gradiente analítico, variables escaladas) converge en {{ [B['1'].nit,B['2'].nit,B['3'].nit]|min }}–{{ [B['1'].nit,B['2'].nit,B['3'].nit]|max }} iteraciones (~{{ ([B['1'].t_ms,B['2'].t_ms,B['3'].t_ms]|sort)[1]|n(0) }} ms) con la misma ganancia que KKT y precios a menos de 0,001 mil COP. λ por diferencias finitas ($L$ ± 50 UDE): {{ B['1'].lam_fd|n }} con ×1, {{ B['2'].lam_fd|n }} con ×2 (KKT {{ B['2'].lam|n }}; la diferencia viene del paso finito, porque λ cae muy rápido cerca de $L$) y {{ B['3'].lam_fd|n }} con ×3. Precios por producto en el Anexo B.</p>
+<figure><img src="../figuras/B_lambda_descuentos.png"><figcaption><b>Figura 1.</b> Izquierda: λ en función de la capacidad propia $L$; vale 0 con capacidad holgada, sube al racionar y topa en el costo del 3PL (26,7). Derecha: descuento óptimo por producto frente al descuento real de Black Days (raya negra).</figcaption></figure>
+<p><b>Interpretación de los multiplicadores.</b></p>
+<ul>
+<li><b>×1: λ = 0.</b> Una UDE propia adicional no vale nada. La capacidad solo empezaría a limitar por debajo de ~{{ (((B['1'].load)/100)|round * 100)|n(0) }} UDE.</li>
+<li><b>×2 (Black Friday real): λ = {{ B['2'].lam|n }} mil COP por UDE.</b> La capacidad se usa completa ({{ R.params.L|n(0) }} UDE) y el modelo sube precios un poco para que la demanda quepa. λ es el valor de la <i>primera</i> UDE adicional: el racionamiento por precio solo ocurre si $L$ está entre {{ R.B_cap.ventana[0]|n(0) }} y {{ R.B_cap.ventana[1]|n(0) }} UDE. Por eso 1.000 UDE propias más valen solo {{ R.B_cap.mas1000|n }} M (la restricción deja de limitar hacia {{ R.B_cap.ventana[1]|n(0) }}), mientras que perder 1.000 UDE cuesta {{ R.B_cap.menos1000|n }} M (se pasa a 3PL). Como λ &lt; $e$ = 26,7, no conviene contratar 3PL: sale más barato racionar con precio.</li>
+<li><b>×3: λ = $e$ = 26,7.</b> Con los 14 productos se contratan {{ B['3'].y|n(0) }} UDE de 3PL. No conviene pagar más de 26,7 mil COP por UDE de capacidad propia adicional.</li>
+<li><b>$\mu_i&gt;0$ en ventilador ({{ bp[6].mu_x2|n }}) y licuadora ({{ bp[7].mu_x2|n }}) con ×2</b> (unidades: mil COP de ganancia por mil COP de precio). La cota $p_i\le p_{0i}$ está activa: con su volumen, el costo sombra logístico elimina el descuento, y el modelo querría cobrar por encima del precio "antes". El producto sigue en vitrina y pauta, pero sin descuento; si conviene o no mantenerlo en la promoción se decide en la sección 3b.</li>
+</ul>
+
+<h2>3b. Decisión integrada: la selección de A con el precio de B</h2>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li>Con ×2, la selección de A ({{ D['2'].A_n }} productos) a precio óptimo usa solo {{ D['2'].A_sel_carga|n(0) }} de {{ R.params.L|n(0) }} UDE: <b>el recorte del Bloque A no es necesario</b>.</li>
+<li>Mantener los 14 productos con precio óptimo deja <b>{{ D['2'].plan_inc|n(0) }} M</b> de ganancia incremental, <b>{{ D['2'].ventaja_vs_A_sel|n(0) }} M más</b> que promocionar solo los {{ D['2'].A_n }}.</li>
+<li>Con ×3 el mejor plan saca solo el {{ D['3'].plan_salen|corto }} y contrata {{ D['3'].plan_3PL|n(0) }} UDE de 3PL.</li></ul></div>
+<p>A elige qué promocionar con el <b>precio fijo</b> de Black Days, que es bajo, genera muchas unidades y satura la logística con ×2. B sube los precios y la carga cae, así que la selección de A queda revisada. Para cerrar el ciclo se evaluaron con KKT los $2^5=32$ subconjuntos que resultan de quitar de los 14 alguno de los 5 productos que A saca con ×2 o ×3. La métrica es la de A: ganancia de los promocionados a $p^*$, menos lo que esos mismos productos ganarían sin promoción a $p_0$, menos el 3PL. Se escoge el plan con mayor ganancia <b>neta de pauta</b>; el ganador es el mismo si se usa la ganancia bruta, en los tres niveles de demanda.</p>
+<table>
+<caption><b>Tabla 3.</b> Selección del Bloque A frente al plan integrado A+B (ganancia incremental en M COP).</caption>
+<tr><th>Demanda</th><th class="r">A: productos</th><th class="r">A con precio Black Days</th><th class="r">A con precio óptimo</th><th class="r">Carga (UDE)</th><th class="r">Plan A+B: productos</th><th>Salen</th><th class="r">Plan A+B</th><th class="r">Neta de pauta</th><th class="r">λ</th><th class="r">UDE 3PL</th></tr>
+{% for k in ['1','2','3'] %}
+<tr><td>×{{ k }}</td><td class="r">{{ D[k].A_n }}</td><td class="r">{{ D[k].A_ganancia_precio_BD|n }}</td><td class="r">{{ D[k].A_sel_con_p_opt|n }}</td><td class="r">{{ D[k].A_sel_carga|n(0) }}</td><td class="r">{{ D[k].plan_n }}</td><td>{{ 'ninguno' if D[k].plan_salen == 'ninguno' else D[k].plan_salen|corto }}</td><td class="r">{{ D[k].plan_inc|n }}</td><td class="r">{{ D[k].plan_neta_pauta|n }}</td><td class="r">{{ D[k].plan_lam|n }}</td><td class="r">{{ D[k].plan_3PL|n(0) }}</td></tr>
+{% endfor %}
+</table>
+<p>Con ×2, el ventilador, la licuadora y la cafetera salen en A porque con el descuento de Black Days consumen mucha logística por cada peso que ganan. Con precio óptimo dos de ellos quedan sin descuento y la cafetera con {{ bp[8]['desc_x2_%']|n }} %, la carga cabe en $L$, y quitar cualquiera de los tres reduce la ganancia neta de pauta entre {{ drop2_min|n(0) }} y {{ drop2_max|n(0) }} M. Con ×3 el ventilador ya no aporta ganancia (sin él la ganancia bruta sube {{ (D['3'].plan_inc - R.todos_inc['3'])|n }} M, porque libera 3PL) y además ocupa {{ w_vent|n }} M de pauta: sale. La maleta y el LEGO, que A saca con ×3, se quedan: con 3PL disponible su ganancia supera el costo logístico.</p>
+
+<h2>4. Bloque C (Metaheurística y Pareto): SA contra exacto y frontera de Pareto</h2>
+<h3>4.1 Simulated Annealing contra PuLP en la mochila del Bloque A (40 productos reales)</h3>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li>SA encuentra el óptimo en el {{ C['1'].pct_corridas_optimas|n(0) }} %, {{ C['2'].pct_corridas_optimas|n(0) }} % y {{ C['3'].pct_corridas_optimas|n(0) }} % de las corridas (×1, ×2, ×3).</li>
+<li>Brecha media frente a PuLP entre {{ C['1'].gap_medio_pct|n(2) }} % y {{ C['3'].gap_medio_pct|n(2) }} %.</li>
+<li>SA tarda <b>{{ ratio_min|n(0) }} a {{ ratio_max|n(0) }} veces más</b> que {{ R.entorno.solver }} (~{{ C['1'].t_SA_ms_media|n(0) }} ms contra ~{{ C['1'].t_exacto_ms|n(0) }} ms): con 40 productos conviene el método exacto.</li></ul></div>
+<p><b>Diseño.</b> Se aplica SA a la mochila del Bloque A, y no a un ruteo, para compararlo contra el exacto en la misma instancia de la decisión principal. Estado: vector binario $x$, solo soluciones factibles. Vecindario: se escoge un producto al azar; si está dentro se saca, si está fuera y cabe se mete, y si no cabe se intercambia con uno de adentro al azar. Aceptación de Metropolis ($\Delta\ge0$, o con probabilidad $e^{\Delta/T}$). Enfriamiento geométrico $T_{t+1}=\alpha T_t$ con $\alpha=0{,}001^{1/20.000}$ y $T_0=\tfrac12\,\mathrm{mediana}|g_i|$, aplicado en cada movimiento factible evaluado; los movimientos infactibles se descartan sin enfriar, así que con más demanda la temperatura final queda por encima de $T_0/1000$. 20.000 iteraciones y 30 corridas (semillas 0–29) por nivel. El tiempo del exacto es la mediana de 7 resoluciones después de una de calentamiento: la primera llamada incluye abrir el proceso del solver y puede tardar cientos de milisegundos.</p>
+<table>
+<caption><b>Tabla 4.</b> Simulated Annealing contra PuLP + {{ R.entorno.solver }} (30 corridas por nivel de demanda).</caption>
+<tr><th>Demanda</th><th class="r">Óptimo PuLP (M)</th><th class="r">Tiempo exacto</th><th class="r">SA mejor</th><th class="r">SA media</th><th class="r">SA peor</th><th class="r">Brecha media</th><th class="r">Corridas óptimas</th><th class="r">Tiempo SA</th></tr>
+{% for k in ['1','2','3'] %}
+<tr><td>×{{ k }}</td><td class="r">{{ C[k].z_PuLP|n }}</td><td class="r">{{ C[k].t_exacto_ms|n }} ms</td><td class="r">{{ C[k].z_SA_mejor|n }}</td><td class="r">{{ C[k].z_SA_media|n }}</td><td class="r">{{ C[k].z_SA_peor|n }}</td><td class="r">{{ C[k].gap_medio_pct|n(2) }} %</td><td class="r">{{ C[k].pct_corridas_optimas|n(0) }} %</td><td class="r">{{ C[k].t_SA_ms_media|n(0) }} ms</td></tr>
+{% endfor %}
+</table>
+<figure><img src="../figuras/C_SA_vs_PuLP.png"><figcaption><b>Figura 2.</b> Izquierda: una corrida de SA (×1) que acepta empeoramientos al inicio y converge al óptimo de PuLP. Derecha: brecha media contra tiempo (500 a 50.000 iteraciones, 30 corridas por punto): {{ R.C_it[0].gap_medio_pct|n }} % con 500 iteraciones, {{ R.C_it[1].gap_medio_pct|n(2) }} % con 2.000 y 0 % desde 20.000; la línea punteada es el tiempo del exacto ({{ R.entorno.solver }}), menor que el de cualquier configuración de SA.</figcaption></figure>
+<p>Con más demanda limita la logística y la peor corrida de SA queda hasta {{ C['2'].gap_max_pct|n(0) }} % por debajo: el óptimo exige cambiar varios productos a la vez para liberar UDE, y el vecindario solo cambia uno o dos por movimiento. Los tiempos absolutos dependen de la máquina; la conclusión (el exacto es más rápido y garantiza el óptimo) no cambia con 40 productos. SA tendría sentido en instancias mucho más grandes, que aquí no se probaron.</p>
+
+<h3>4.2 Frontera de Pareto: ganancia contra unidades vendidas (ε-restricción)</h3>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li>Vender <b>20 % más unidades cuesta el {{ par[(1,20)].perdida_pct|n }} %</b> de la ganancia; 30 % más cuesta el {{ par[(1,30)].perdida_pct|n }} %.</li>
+<li>El precio de Black Days observado está <b>dominado</b>: con sus mismas {{ R.units_bd|n(0) }} unidades, la frontera da <b>{{ R.dominado|n(0) }} M más</b>.</li></ul></div>
+<p>El segundo objetivo es el <b>alcance</b>: unidades vendidas, es decir, clientes atendidos con la promoción. En este modelo toda la demanda se despacha (el 3PL absorbe el exceso), así que la puntualidad es la misma en todos los puntos; lo que está en conflicto con la ganancia es el volumen, porque vender más exige bajar precios. La gerencia lo valora por el tráfico y el efecto gancho que el modelo no captura. Se maximiza la ganancia del Bloque B con las unidades como restricción, barriendo ε en 25 valores desde las unidades del óptimo hasta el 90 % del máximo:</p>
+<div class="eq">$$z(\varepsilon)=\max_{p,y}\ f(p,y)\quad\text{s.a. restricciones de B y}\quad \sum_{i\in P}k\,u_i(a_i-b_ip_i)\ge\varepsilon\ \ (\nu)\qquad\Rightarrow\qquad p_i=\tfrac12\Big(\tfrac{a_i}{b_i}+c_i+\lambda h_i-\nu\Big).$$</div>
+<p>Como $\nu=-dz/d\varepsilon$, <b>ν es la pendiente de la frontera</b>: lo que cuesta en ganancia vender una unidad más. Cada punto se resolvió con KKT (búsqueda anidada de ν y λ) y con SLSQP; coinciden en los 75 puntos. Regla para escoger un punto: moverse por la frontera mientras ν sea menor que el valor que la gerencia asigna a un cliente adicional (margen de compras futuras o de otros productos).</p>
+<table>
+<caption><b>Tabla 5.</b> Puntos de la frontera de Pareto (14 productos).</caption>
+<tr><th>Demanda</th><th class="r">Unidades extra</th><th class="r">Ganancia (M)</th><th class="r">Pérdida</th><th class="r">ν (mil COP/unidad)</th><th class="r">λ</th><th class="r">UDE 3PL</th></tr>
+{% for (k,x) in [(1,0),(1,10),(1,20),(1,30),(2,10),(2,20),(3,20)] %}{% set r = par[(k,x)] %}
+<tr><td>×{{ k }}</td><td class="r">{% if x == 0 %}0 % ({{ r.unidades|n(0) }} u.){% else %}+{{ x }} %{% endif %}</td><td class="r">{{ r.ganancia|n(0) }}</td><td class="r">{% if x == 0 %}—{% else %}{{ r.perdida_pct|n }} %{% endif %}</td><td class="r">{{ r.nu_mil_por_unidad|n }}</td><td class="r">{{ r.lam|n }}</td><td class="r">{{ r.UDE_3PL|n(0) }}</td></tr>
+{% endfor %}
+</table>
+<figure><img src="../figuras/C_pareto.png"><figcaption><b>Figura 3.</b> Frontera de Pareto por nivel de demanda (línea: KKT; puntos: SLSQP). La estrella es el precio real de Black Days, por debajo de la frontera. Con ×2 solo +{{ R.umbral_3pl_x2|n }} % de unidades cabe en la logística propia (subiendo λ de {{ B['2'].lam|n }} a 26,7); más allá cada unidad extra exige 3PL, por eso la pérdida relativa es mayor que con ×1.</figcaption></figure>
+
+<h2>5. Sensibilidad: demanda ×2 y ×3 en los tres bloques</h2>
+<div class="box"><div class="lab">Resultados principales</div><ul>
+<li>Con precio fijo (A) la campaña pasa de {{ A['1'].sel|length }} a {{ A['2'].sel|length }} y a {{ A['3'].sel|length }} productos; con precio óptimo (A+B) se mantienen <b>{{ D['1'].plan_n }}, {{ D['2'].plan_n }} y {{ D['3'].plan_n }}</b>.</li>
+<li>El recurso que manda deja de ser la pauta (precio sombra 2,00 → 0) y pasa a ser la logística (λ = 0 → {{ B['2'].lam|n }} → 26,7).</li>
+<li>Solo con ×3 se contrata operador externo: {{ D['3'].plan_3PL|n(0) }} UDE con el plan de {{ D['3'].plan_n }} productos.</li></ul></div>
+<table>
+<caption><b>Tabla 6.</b> Resultados de los tres bloques según el nivel de demanda.</caption>
+<tr><th>Indicador</th><th class="r">×1 (fin de semana normal)</th><th class="r">×2 (Black Friday)</th><th class="r">×3 (pico)</th></tr>
+<tr><td>A: ganancia incremental (precio Black Days)</td>{% for k in ['1','2','3'] %}<td class="r">{{ A[k].z|n }} M</td>{% endfor %}</tr>
+<tr><td>A: productos promocionados</td>{% for k in ['1','2','3'] %}<td class="r">{{ A[k].sel|length }}</td>{% endfor %}</tr>
+<tr><td>A: pauta usada</td>{% for k in ['1','2','3'] %}<td class="r">{{ A[k].used.presupuesto|n }} / 100 M</td>{% endfor %}</tr>
+<tr><td>A: precio sombra de la pauta (LP)</td>{% for k in ['1','2','3'] %}<td class="r">{{ A[k].pi_pauta|n(2) }}</td>{% endfor %}</tr>
+<tr><td>A: precio sombra de la logística (LP, mil COP/UDE)</td>{% for k in ['1','2','3'] %}<td class="r">{{ A[k].pi_log|n }}</td>{% endfor %}</tr>
+<tr><td>B: ganancia (14 productos)</td>{% for k in ['1','2','3'] %}<td class="r">{{ B[k].z|n(0) }} M</td>{% endfor %}</tr>
+<tr><td>B: λ (mil COP/UDE)</td>{% for k in ['1','2','3'] %}<td class="r">{{ B[k].lam|n }}{% if k == '3' %} (= e){% endif %}</td>{% endfor %}</tr>
+<tr><td>B: UDE de 3PL (14 productos)</td>{% for k in ['1','2','3'] %}<td class="r">{{ B[k].y|n(0) }}</td>{% endfor %}</tr>
+<tr><td>B: descuento medio ponderado</td>{% for k in ['1','2','3'] %}<td class="r">{{ B[k].desc|n }} %</td>{% endfor %}</tr>
+<tr><td>A+B: productos del plan / UDE de 3PL</td>{% for k in ['1','2','3'] %}<td class="r">{{ D[k].plan_n }} / {{ D[k].plan_3PL|n(0) }}</td>{% endfor %}</tr>
+<tr><td>A+B: ganancia incremental neta de pauta</td>{% for k in ['1','2','3'] %}<td class="r">{{ D[k].plan_neta_pauta|n(0) }} M</td>{% endfor %}</tr>
+<tr><td>C: brecha media de SA</td>{% for k in ['1','2','3'] %}<td class="r">{{ C[k].gap_medio_pct|n(2) }} %</td>{% endfor %}</tr>
+<tr><td>C: costo de +20 % de unidades</td>{% for k in [1,2,3] %}{% set r = par[(k,20)] %}<td class="r">{{ r.perdida_pct|n }} % ({{ (par[(k,0)].ganancia - r.ganancia)|n(0) }} M)</td>{% endfor %}</tr>
+</table>
+<figure style="width:78%;margin-left:auto;margin-right:auto"><img src="../figuras/A_seleccion_estres.png"><figcaption><b>Figura 4.</b> Productos elegidos en el Bloque A (azul) con demanda ×1, ×2 y ×3, con el precio fijo de Black Days, ordenados por ganancia incremental con ×1.</figcaption></figure>
+<p><b>Qué cambia en la decisión, no solo en el número.</b></p>
+<ol>
+<li><b>Qué se promociona.</b> Con el precio de Black Days (A), con ×2 salen {{ salen2|lista }}: voluminosos y con poca ganancia por caja. Con ×3 salen además {{ salen3|lista }}, y quedan {{ sel3|length }}. Con precio óptimo (A+B) ese recorte no hace falta: con ×2 se mantienen los 14 y con ×3 solo sale el ventilador. La selección depende del precio, y la decisión final se toma con el precio de B (sección 3b). En el LP de A una UDE vale {{ A['3'].pi_log|n }} mil COP con ×3, más que el 3PL (26,7); el plan integrado lo confirma: con 3PL disponible la maleta y el LEGO vuelven a la campaña.</li>
+<li><b>A qué precio (B).</b> Con ×2, λ = {{ B['2'].lam|n }} se suma al costo de cada producto según su volumen. El ventilador y la licuadora pierden su descuento ($\mu&gt;0$) pero siguen en vitrina y pauta. Con ×3 también el LEGO queda sin descuento, y el resto de los descuentos baja entre {{ dif13_min|n }} y {{ dif13_max|n }} puntos frente a ×1 (más en moda y en la maleta). Entre ×2 y ×3 el ajuste deja de hacerse con precios y pasa a hacerse con 3PL.</li>
+<li><b>Método (C).</b> SA sigue cerca del óptimo, pero con más demanda tiene corridas malas (peor caso −{{ C['2'].gap_max_pct|n(0) }} %). Para la decisión real se debe usar el solver exacto. Atender más clientes cuesta más con ×2: más allá de +{{ R.umbral_3pl_x2|n }} % de unidades cada unidad extra exige 3PL.</li>
+</ol>
+<p><b>Límites.</b> (1) La demanda lineal no capta el efecto halo ni el tráfico que traen los productos gancho, y el modelo no incluye aportes de fabricantes: por eso recomienda descuentos mucho menores que los observados (35–58 % en tecnología). Si el fabricante financia parte del descuento, basta con bajar $c_i$ en ese aporte y volver a correr el notebook. (2) El costo se calcula sobre el precio de promoción, así que el margen implícito sobre $p_0$ llega a ~67 % en los descuentos más profundos (Sony XM5, batería IMUSA): el supuesto castiga los descuentos grandes. El margen de moda (Inditex, 58,3 %) es optimista para un revendedor de Levi's, Adidas o Samsonite, que pesan en la selección. (3) La revisión A+B solo considera los 14 productos de ×1; productos que A descarta con el precio de Black Days podrían ser rentables con otro precio. (4) La exposición $u$ no depende del descuento: por eso el modelo puede "promocionar" un producto en vitrina y pauta a precio lleno. Si el efecto de la vitrina requiere un descuento visible, esos tres productos deberían llevar un descuento mínimo o salir. (5) No se modeló una bodega fuera de servicio.</p>
+
+<h2>6. Recomendación para la gerencia</h2>
+<div class="reco">
+<p><b>Planear para la demanda real de Black Friday (el doble de un fin de semana normal): promocionar {{ D['2'].plan_n }} productos, {{ con_desc2|length }} con descuentos de {{ desc2_min|n(0) }} a {{ desc2_max|n(0) }} % y {{ sin_desc2|length }} en vitrina y pauta sin descuento, usar la logística propia completa y contratar operador externo solo si la demanda llega a triplicarse.</b></p>
+<ol>
+<li><b>Qué promocionar:</b> {% for p in con_desc2 %}{{ corto(p.producto) }} ({{ p.desc|n(0) }} %){% if not loop.last %}, {% endif %}{% endfor %}; sin descuento: {{ sin_desc2|map(attribute='producto')|list|lista }}. Precios por producto en el Anexo B.</li>
+<li><b>No repetir descuentos de 35–58 % en tecnología sin apoyo del fabricante.</b> Con márgenes de mercado, {{ 40 - n_pos }} de las 40 ofertas reales pierden plata; por ejemplo, los Sony XM5 al 58 % restan ~{{ (-g1['Audifonos diadema ANC'])|n(0) }} M y la freidora al 50 % ~{{ (-g1['Freidora de aire'])|n(0) }} M.</li>
+<li><b>Descuentos más cortos dejan más margen:</b> con los mismos productos, el precio óptimo gana {{ (100*(B['1'].z/R.B_fijo.z-1))|n(0) }} % más que el precio de Black Days. Si la meta es atender más clientes en Black Friday, +10 % de unidades cuesta ~{{ par[(2,10)].perdida_pct|n(0) }} % del margen y ~{{ ((par[(2,10)].UDE_3PL/100)|round * 100)|n(0) }} cajas de operador externo.</li>
+<li><b>Logística:</b> las {{ R.params.L|n(0) }} cajas propias alcanzan justo con ×2. Ampliarlas en más de ~{{ (R.B_cap.ventana[1] - R.params.L)|round(-2)|int }} cajas no aporta; perder 1.000 cuesta ~{{ R.B_cap.menos1000|n(0) }} M. Si la demanda se triplica, sacar el ventilador, contratar ~{{ ((D['3'].plan_3PL/100)|round * 100)|n(0) }} cajas de operador externo y no pagar más de 26.700 COP por caja.</li>
+</ol>
+</div>
+
+<div class="anexo small">
+<h2>Anexo A. Catálogo de 40 productos reales</h2>
+<p style="font-size:7.4pt">Precios "antes" y de Black Days en COP (2-dic-2026); $c$ en miles de COP; $q_0$ por fin de semana normal; $w$ en M COP; $g$ = ganancia incremental de promocionar con ×1 (M COP). * Descuento asumido (sin descuento publicado).</p>
+<table>
+<caption><b>Tabla A1.</b> Catálogo de 40 productos reales.</caption>
+<tr><th>#</th><th>Producto</th><th>Modelo</th><th>Tienda</th><th class="r">$p_0$ (antes)</th><th class="r">$p^P$ (Black Days)</th><th class="r">$d$</th><th class="r">$c$</th><th class="r">$q_0$</th><th class="r">$\varepsilon$</th><th class="r">$u$</th><th class="r">$w$</th><th class="r">$v$</th><th class="r">$h$</th><th class="r">$g$ ×1</th></tr>
+{% for p in prod %}
+<tr><td>{{ loop.index }}</td><td>{{ p.nombre|bonito }}</td><td>{{ p.modelo }}</td><td>{{ p.tienda }}</td><td class="r">{{ p.p0|cop }}</td><td class="r">{{ p.p_hoy|cop }}</td><td class="r">{{ (100*p.d)|n(0) }} %{% if p.nota %}*{% endif %}</td><td class="r">{{ p.c|n(0) }}</td><td class="r">{{ p.q0|n(0) }}</td><td class="r">{{ p.eps|n(2) }}</td><td class="r">{{ p.u|n(2) }}</td><td class="r">{{ p.w|n }}</td><td class="r">{{ p.v }}</td><td class="r">{{ p.h|n }}</td><td class="r">{{ p.g1|n }}</td></tr>
+{% endfor %}
+</table>
+
+<h2 style="break-before: page">Anexo B. Precios óptimos del Bloque B</h2>
+<table>
+<caption><b>Tabla B1.</b> Precios del Bloque B por producto (COP; descuento sobre el precio "antes" entre paréntesis). $q^*$ en unidades; $\mu$ en mil COP de ganancia por mil COP de precio.</caption>
+<tr><th>Producto</th><th>Modelo</th><th class="r">$p_0$ (antes)</th><th class="r">Black Days</th><th class="r">$p^*$ ×1</th><th class="r">$q^*$ ×1</th><th class="r">$p^*$ ×2</th><th class="r">$\mu$ ×2</th><th class="r">$p^*$ ×3</th><th class="r">$\mu$ ×3</th></tr>
+{% for r in bp %}
+<tr><td>{{ r.producto|bonito }}</td><td>{{ r.modelo }}</td><td class="r">{{ r.p0|cop }}</td><td class="r">{{ r.p_BlackDays|cop }} ({{ (100*r.d)|n(0) }} %)</td><td class="r">{{ r['p*_x1']|cop }} ({{ r['desc_x1_%']|n }} %)</td><td class="r">{{ r['q*_x1']|n(0) }}</td><td class="r">{{ r['p*_x2']|cop }} ({{ r['desc_x2_%']|n }} %)</td><td class="r">{{ r.mu_x2|n }}</td><td class="r">{{ r['p*_x3']|cop }} ({{ r['desc_x3_%']|n }} %)</td><td class="r">{{ r.mu_x3|n }}</td></tr>
+{% endfor %}
+</table>
+<p style="font-size:7.4pt">Plan con ×3 (13 productos, sin el ventilador): {% for p in D['3'].precios %}{{ corto(p.producto) }} {{ (p.p|round)|cop }} ({{ p.desc|n }} %){% if not loop.last %}; {% endif %}{% endfor %}.</p>
+</div>
+
+<div class="src">
+<h2>Anexo C. Fuentes</h2>
+<p>Mercado (consultadas en noviembre-diciembre de 2026):</p>
+<p>BBVA Research (2025). Colombia: what happened on Black Friday weekend. https://www.bbvaresearch.com/en/publicaciones/colombia-what-happened-on-black-friday-weekend-in-colombia/</p>
+<p>Forbes Colombia (21-nov-2026). Proyección CCCE de ventas digitales en Black Friday. https://forbes.co/2026/11/21/negocios/ventas-digitales-en-black-friday-en-colombia/</p>
+<p>Portafolio (2024). Fenalco Bogotá: alza de hasta 70 % en ventas. https://www.portafolio.co/negocios/comercio/comerciantes-de-bogota-reportaron-un-alza-de-hasta-el-70-en-ventas-por-black-friday-618976</p>
+<p>Blu Radio (2025). Ventas de Black Friday en Bogotá +14 %. https://www.bluradio.com/economia/aumentaron-14-las-ventas-en-black-friday-en-bogota-rg10</p>
+<p>Grupo Éxito (2026). Informe de resultados 4T25 (margen bruto 25,6 %). https://www.grupoexito.com.co/es/4T25-Informe-resultados</p>
+<p>Best Buy (2025). Form 10-K FY2025 (margen bruto 22,6 %). https://s204.q4cdn.com/864376893/files/doc_financials/2025/q4/10K-FY25.pdf</p>
+<p>Inditex FY2025 (margen bruto 58,3 %), vía Inside Retail Asia. https://insideretail.asia/2026/03/13/how-inditex-turned-retail-discipline-into-e39-9-billion-in-sales/</p>
+<p>Bijmolt, T., Van Heerde, H., Pieters, R. (2005). New empirical generalizations on the determinants of price elasticity. Journal of Marketing Research, 42(2), 141–156.</p>
+<p>Chevalier, J., Goolsbee, A. (2003). Measuring prices and price competition online: Amazon vs. Barnes and Noble. Quantitative Marketing and Economics, 1(2), 203–222.</p>
+<p>Ellison, G., Ellison, S. F. (2009). Search, obfuscation, and price elasticities on the internet. Econometrica, 77(2), 427–452.</p>
+<p>Servientrega (2023-24). Tarifas corporativas, mercancía premier urbana. https://uis.edu.co/wp-content/uploads/2024/02/TARIFAS-SERVIENTREGA-ANO-2024.pdf</p>
+<p>SuperAds (2026). CPM de Facebook Ads en Colombia. https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/colombia</p>
+<p>Forbes Colombia (2026). IAB: inversión en publicidad digital 2025. https://forbes.co/tecnologia/inversion-en-publicidad-digital-en-colombia-supero-los-3-billones-en-2025-segun-estudio</p>
+<p>Portafolio (2026). Mapa Nacional de Retail (Colombiana de Comercio, 14,6 billones). https://www.portafolio.co/negocios/comercio/farmatodo-alkosto-frisby-y-ara-las-que-mas-suben-ventas-en-retail-estas-son-las-millonarias-cifras-del-sector-497463</p>
+<p>Precios de productos (Alkosto: página de producto; Falabella: listado de búsqueda, por lo que el precio puede cambiar al volver a consultar), leídos el 2-dic-2026:</p>
+{% for p in prod %}
+<p>{{ loop.index }}. {{ p.modelo }} — {{ p.url }}</p>
+{% endfor %}
+
+</div>
+</body>
+</html>
